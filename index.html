@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF9F7" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="between us" />
+  <meta name="description" content="between us — Mg❤️ & Ma❤️" />
+
+  <title>between us — Mg❤️ &amp; Ma❤️</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+  </div>
+
+  <!-- Fixed Phone-Screen-Sized Static Wallpaper (NEVER moves when scrolling!) -->
+  <div class="fixed-wallpaper-layer hidden" id="shellWallpaperLayer" aria-hidden="true">
+    <div class="fixed-wallpaper-img" id="shellWallpaperImg"></div>
+    <div class="fixed-wallpaper-veil" id="shellWallpaperVeil"></div>
+  </div>
+
+  <main class="phone-shell" id="appRoot">
+    <!-- Clean Top App Bar -->
+    <header class="topbar">
+      <div class="brand-title-row">
+        <span class="brand-logo" aria-hidden="true"><span class="anim-heartbeat">♥</span></span>
+        <h1 class="brand-name">between us</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn badge-host" id="openJournalBtn" aria-label="Saved favorite answers">
+          <span class="anim-bob" aria-hidden="true">💝</span>
+          <span class="mini-count-dot hidden" id="savedNotesBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle day or night theme">
+          <span class="anim-cradle" id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. Been Together Hero Counter Card (Fixed 7.7.2025) -->
+    <section class="hero-card" aria-label="Days together counter">
+      <div class="hero-ambient-particles" aria-hidden="true">
+        <span class="ambient-p p1">✦</span>
+        <span class="ambient-p p2">♥</span>
+        <span class="ambient-p p3">✧</span>
+      </div>
+
+      <div class="couple-bridge">
+        <div class="partner-pill">
+          <span class="partner-dot dubai-dot"></span>
+          <span class="partner-name">Mg<span class="anim-heartbeat-delayed">❤️</span></span>
+        </div>
+
+        <div class="bridge-line" aria-hidden="true">
+          <span class="bridge-dash"></span>
+          <span class="bridge-heart anim-heartbeat">♥</span>
+          <span class="bridge-dash"></span>
+        </div>
+
+        <div class="partner-pill">
+          <span class="partner-name">Ma<span class="anim-heartbeat">❤️</span></span>
+          <span class="partner-dot yangon-dot"></span>
+        </div>
+      </div>
+
+      <button type="button" class="days-display-btn" id="toggleCounterModeBtn" aria-label="Toggle days display format">
+        <span class="days-caption" id="togetherCaption">loving each other for</span>
+        <div class="days-main-row" id="daysPrimaryView">
+          <span class="days-number" id="daysCountNumber">541</span>
+          <span class="days-unit" id="daysUnitLabel">days</span>
+        </div>
+        <div class="days-detail-row hidden" id="daysBreakdownView">
+          <span class="days-breakdown-text" id="daysBreakdownText">1 yr • 5 mos • 22 days</span>
+        </div>
+      </button>
+
+      <div class="hero-footer">
+        <div class="since-chip">
+          <span class="anim-bob" aria-hidden="true">💞</span>
+          <span id="sinceLabelText">since 7.7.2025</span>
+        </div>
+        <div class="milestone-chip">
+          <span id="milestoneText">✨ 59 days till day 600</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dubai & Yangon Live Clocks + Auto Weather -->
+    <section class="clocks-grid" aria-label="Dubai and Yangon time and weather">
+      <!-- Mg❤️ - Dubai -->
+      <article class="clock-card" id="dubaiClockCard" data-phase="day">
+        <div class="clock-card-top">
+          <span class="clock-owner">Mg❤️</span>
+          <span class="sky-badge"><span class="anim-sky" id="dubaiSkyIcon" aria-hidden="true">☀️</span></span>
+        </div>
+        <div class="clock-city-row">
+          <span class="clock-city">Dubai</span>
+          <span class="clock-date" id="dubaiDate">Tue, 29 Dec</span>
+        </div>
+        <div class="clock-time-row">
+          <span class="clock-digits" id="dubaiDigits">01:05</span>
+          <span class="clock-ampm" id="dubaiAmPm">PM</span>
+        </div>
+        <div class="weather-strip" id="dubaiWeatherStrip">
+          <span class="weather-icon anim-drift" id="dubaiWeatherIcon" aria-hidden="true">☀️</span>
+          <span class="weather-temp" id="dubaiTemp">--°C</span>
+          <span class="weather-dot" aria-hidden="true">•</span>
+          <span class="weather-desc" id="dubaiWeatherDesc">loading...</span>
+        </div>
+      </article>
+
+      <!-- Ma❤️ - Yangon -->
+      <article class="clock-card" id="yangonClockCard" data-phase="day">
+        <div class="clock-card-top">
+          <span class="clock-owner">Ma❤️</span>
+          <span class="sky-badge"><span class="anim-sky" id="yangonSkyIcon" aria-hidden="true">☀️</span></span>
+        </div>
+        <div class="clock-city-row">
+          <span class="clock-city">Yangon</span>
+          <span class="clock-date" id="yangonDate">Tue, 29 Dec</span>
+        </div>
+        <div class="clock-time-row">
+          <span class="clock-digits" id="yangonDigits">03:35</span>
+          <span class="clock-ampm" id="yangonAmPm">PM</span>
+        </div>
+        <div class="weather-strip" id="yangonWeatherStrip">
+          <span class="weather-icon anim-drift" id="yangonWeatherIcon" aria-hidden="true">⛅</span>
+          <span class="weather-temp" id="yangonTemp">--°C</span>
+          <span class="weather-dot" aria-hidden="true">•</span>
+          <span class="weather-desc" id="yangonWeatherDesc">loading...</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Mini Couple Music Upload & Player -->
+    <section class="music-card" aria-label="Our music player">
+      <input
+        type="file"
+        id="musicFileInput"
+        accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac"
+        multiple
+        class="hidden"
+      />
+
+      <div class="music-empty" id="musicEmptyState">
+        <div class="music-disc-wrap" aria-hidden="true">
+          <div class="vinyl-disc"><span class="anim-note-dance">♪</span></div>
+        </div>
+        <div class="music-empty-copy">
+          <p class="music-empty-title">
+            <span id="musicEmptyTitle">Our Little Playlist</span>
+            <span class="anim-note-dance" aria-hidden="true">🎵</span>
+          </p>
+          <p class="music-empty-sub" id="musicEmptySub">Upload a song to listen together ♪</p>
+        </div>
+        <button type="button" class="music-upload-pill" id="emptyUploadBtn">
+          <span aria-hidden="true">+</span>
+          <span id="musicUploadBtnLabel">Add Song</span>
+        </button>
+      </div>
+
+      <div class="music-loaded hidden" id="musicLoadedState">
+        <button type="button" class="music-disc-wrap" id="discToggleBtn" aria-label="Play or pause song">
+          <div class="vinyl-disc" id="vinylDisc"><span>♥</span></div>
+        </button>
+
+        <div class="music-track-main">
+          <div class="music-title-row">
+            <p class="music-track-name" id="musicTrackName">Our Song</p>
+            <span class="music-time-label" id="musicTimeLabel">0:00 / 0:00</span>
+          </div>
+          <input
+            type="range"
+            id="musicSeekSlider"
+            class="music-seek"
+            min="0"
+            max="1000"
+            value="0"
+            aria-label="Seek song position"
+          />
+        </div>
+
+        <div class="music-controls">
+          <button type="button" class="music-ctrl-btn play-main-btn" id="musicPlayBtn" aria-label="Play or pause">
+            <span id="musicPlayIcon" aria-hidden="true">▶</span>
+          </button>
+          <button type="button" class="music-ctrl-btn" id="openPlaylistBtn" aria-label="Open playlist and upload songs">
+            <span class="anim-note-dance" aria-hidden="true">🎶</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 Our Memories 3:4 Photo Gallery Card (Slow Infinite Loop + Auto WebP Crop) -->
+    <section class="memories-card" aria-label="Our Memories photo gallery">
+      <input
+        type="file"
+        id="memoryPhotosInput"
+        accept="image/*"
+        multiple
+        class="hidden"
+      />
+
+      <div class="memories-header">
+        <div class="memories-title-wrap">
+          <span class="anim-camera" aria-hidden="true">📸</span>
+          <h2 class="memories-title" id="memoriesTitle">Our Memories</h2>
+          <span class="memories-count-pill hidden" id="memoriesCountPill">0 photos</span>
+        </div>
+        <button type="button" class="memories-add-btn" id="addMemoryPhotosBtn">
+          <span id="memoriesAddBtnLabel">+ Add</span>
+        </button>
+      </div>
+
+      <div class="memories-reel-viewport" id="memoriesViewport">
+        <div class="memories-static-grid" id="memoriesStaticGrid"></div>
+        <div class="memories-marquee-track hidden" id="memoriesMarqueeTrack"></div>
+      </div>
+    </section>
+
+    <!-- 4. Nightly 5 Shared Question Cards (Covered ONLY ONCE on open!) -->
+    <section class="section-block questions-block" aria-label="Nightly couple questions">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <span id="questionsTitle">Pillow Talk Cards</span>
+            <span class="anim-letter-wiggle" aria-hidden="true">💌</span>
+          </h2>
+          <p class="section-subtitle" id="dailySetSubtitle">5 surprise cards • for both of us tonight</p>
+        </div>
+        <div class="progress-badge" id="askedProgressBadge" aria-live="polite">
+          <span id="askedCountText">0 / 5</span>
+          <span class="progress-heart anim-heartbeat" aria-hidden="true">♥</span>
+        </div>
+      </div>
+
+      <!-- 5 Shared Card Step Indicators (1..5) -->
+      <div class="card-steps" id="cardStepsRow" role="tablist" aria-label="5 question cards selector"></div>
+
+      <!-- Tactile Swipeable Card Deck -->
+      <div class="card-deck-stage" id="cardDeckStage">
+        <div class="card-layer layer-back-2" aria-hidden="true"></div>
+        <div class="card-layer layer-back-1" aria-hidden="true"></div>
+
+        <article class="question-card" id="activeQuestionCard" aria-live="polite">
+          <div class="q-card-top">
+            <span class="q-shared-pill" id="qSharedPill">💕 Mg❤️ &amp; Ma❤️</span>
+            <div class="q-top-right">
+              <button type="button" class="q-rehide-btn hidden" id="rehideCardBtn" aria-label="Cover cards again" title="Cover cards again">
+                🙈
+              </button>
+              <span class="q-number-pill" id="qNumberPill">Card 1 of 5</span>
+            </div>
+          </div>
+
+          <!-- Single One-Time Cover Veil (Once tapped, ALL remaining cards stay uncovered!) -->
+          <button type="button" class="q-cover-veil" id="questionCoverVeil" aria-label="Tap once to open questions">
+            <span class="cover-seal" aria-hidden="true"><span class="anim-letter-wiggle">💌</span></span>
+            <span class="cover-partner-title" id="coverSharedTitle">Tonight's 5 Questions</span>
+            <span class="cover-tap-hint">
+              <span id="coverTapHint">Tap once to open all cards ✨</span>
+            </span>
+          </button>
+
+          <!-- Revealed Burmese Question & Actions -->
+          <div class="q-revealed-wrap hidden" id="questionRevealedWrap">
+            <div class="q-card-body">
+              <p class="q-text" id="qText" lang="my"></p>
+            </div>
+
+            <button type="button" class="saved-note-preview hidden" id="savedNotePreviewBtn">
+              <span class="saved-note-tag" id="savedNotePrefixLabel">Saved answer:</span>
+              <span class="saved-note-snippet" id="savedNoteSnippet"></span>
+            </button>
+
+            <div class="q-card-actions">
+              <div class="q-left-actions">
+                <button type="button" class="q-secondary-btn" id="copyQuestionBtn" aria-label="Copy question">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copyBtnLabel">Copy</span>
+                </button>
+
+                <button type="button" class="q-secondary-btn q-note-btn" id="openNoteModalBtn">
+                  <span aria-hidden="true">✍️</span>
+                  <span id="saveNoteBtnLabel">Save Answer</span>
+                </button>
+              </div>
+
+              <button type="button" class="q-heart-btn" id="markAskedBtn" aria-pressed="false">
+                <span class="heart-btn-icon" id="markAskedIcon" aria-hidden="true">♡</span>
+                <span id="markAskedLabel">Done?</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="floating-hearts-box" id="floatingHeartsBox" aria-hidden="true"></div>
+        </article>
+      </div>
+
+      <!-- Deck Navigation Controls -->
+      <div class="deck-nav">
+        <button type="button" class="nav-pill-btn" id="prevCardBtn" aria-label="Previous question">
+          <span aria-hidden="true">←</span>
+          <span id="prevBtnLabel">Back</span>
+        </button>
+
+        <button type="button" class="bonus-pill-btn" id="bonusSetBtn">
+          <span class="anim-twinkle" aria-hidden="true">✨</span>
+          <span id="bonusSetLabel">Bonus 5</span>
+        </button>
+
+        <button type="button" class="nav-pill-btn primary-nav" id="nextCardBtn" aria-label="Next question">
+          <span id="nextBtnLabel">Next</span>
+          <span aria-hidden="true" id="nextBtnArrow">→</span>
+        </button>
+      </div>
+
+      <!-- Celebration card when all 5 questions are asked -->
+      <div class="all-done-card hidden" id="allDoneCard" role="status">
+        <div class="all-done-emoji" aria-hidden="true"><span class="anim-cradle">🌙</span><span class="anim-heartbeat">❤️</span></div>
+        <div class="all-done-content">
+          <p class="all-done-title" id="allDoneTitle">Yay! All 5 questions done for tonight!</p>
+          <p class="all-done-sub" id="allDoneSub">Sweetest dreams, Mg❤️ &amp; Ma❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span id="footerText">made with ♥ just for Mg❤️ &amp; Ma❤️</span>
+    </footer>
+  </main>
+
+  <!-- Hidden Wallpaper File Input -->
+  <input type="file" id="wallpaperFileInput" accept="image/*" class="hidden" />
+
+  <!-- Modal 1: Centered Photo Crop Card (Safe from bottom Netlify badge!) -->
+  <div class="modal-backdrop hidden" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+    <div class="modal-card crop-sheet">
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="cropModalTitle">Crop Memory (3:4) ✂️</h3>
+        <button type="button" class="sheet-close-btn" id="closeCropModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="crop-hint-text" id="cropHintText">Drag &amp; pinch (or use slider) to frame it just right ✨</p>
+
+      <div class="crop-stage-outer">
+        <div class="crop-viewport" id="cropViewport" data-aspect="memory">
+          <canvas id="cropCanvas" width="540" height="720"></canvas>
+          <div class="crop-grid-overlay" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="crop-zoom-row">
+        <span class="crop-zoom-label" id="cropZoomLabel">Zoom</span>
+        <input type="range" id="cropZoomSlider" class="music-seek" min="100" max="350" value="100" />
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="sheet-btn ghost-btn hidden" id="cropAutoAllBtn">Auto-fit</button>
+        <button type="button" class="sheet-btn ghost-btn" id="cancelCropBtn">Cancel</button>
+        <button type="button" class="sheet-btn save-btn" id="confirmCropBtn">Save ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Centered Memory Photo Lightbox Viewer -->
+  <div class="modal-backdrop hidden" id="photoViewerModal" role="dialog" aria-modal="true" aria-labelledby="photoViewerTitle">
+    <div class="modal-card photo-viewer-sheet">
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="photoViewerTitle">Sweet Memory 📸</h3>
+        <button type="button" class="sheet-close-btn" id="closePhotoViewerBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="lightbox-frame">
+        <img id="lightboxImg" src="" alt="Our memory" />
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="sheet-btn danger-ghost-btn" id="deletePhotoBtn">Remove Photo</button>
+        <button type="button" class="sheet-btn save-btn" id="donePhotoViewerBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Centered Save Favorite Answer Note Card -->
+  <div class="modal-backdrop hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-card">
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="noteModalTitle">Save Favorite Answer 💝</h3>
+        <button type="button" class="sheet-close-btn" id="closeNoteModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="sheet-question-quote" id="noteModalQuestionQuote" lang="my"></p>
+
+      <form id="noteForm" class="sheet-form">
+        <div class="setting-group">
+          <span class="field-label" id="noteWhoLabel">Whose sweet answer is this?</span>
+          <div class="seg-control seg-three">
+            <button type="button" class="seg-btn" data-who="Mg" id="noteWhoMgBtn">Mg❤️</button>
+            <button type="button" class="seg-btn" data-who="Ma" id="noteWhoMaBtn">Ma❤️</button>
+            <button type="button" class="seg-btn active" data-who="Both" id="noteWhoBothBtn">Both 💕</button>
+          </div>
+        </div>
+
+        <label class="form-field">
+          <span class="field-label" id="noteInputLabel">Write down the answer you want to keep forever</span>
+          <textarea
+            id="noteTextarea"
+            class="field-textarea"
+            rows="3"
+            maxlength="600"
+            placeholder="Type what you want to remember..."
+            required
+          ></textarea>
+        </label>
+
+        <div class="sheet-actions">
+          <button type="button" class="sheet-btn danger-ghost-btn hidden" id="deleteNoteBtn">Delete</button>
+          <button type="button" class="sheet-btn ghost-btn" id="cancelNoteBtn">Cancel</button>
+          <button type="submit" class="sheet-btn save-btn" id="saveNoteSubmitBtn">Keep Forever ♥</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Centered Saved Answers Keepsake Journal Card -->
+  <div class="modal-backdrop hidden" id="journalModal" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
+    <div class="modal-card sheet-tall">
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="journalModalTitle">Our Saved Answers 💝</h3>
+        <button type="button" class="sheet-close-btn" id="closeJournalModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="journal-list" id="journalListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Centered Music Playlist & Upload Card -->
+  <div class="modal-backdrop hidden" id="playlistModal" role="dialog" aria-modal="true" aria-labelledby="playlistModalTitle">
+    <div class="modal-card">
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="playlistModalTitle">Our Songs 🎵</h3>
+        <button type="button" class="sheet-close-btn" id="closePlaylistModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="playlist-top-bar">
+        <button type="button" class="music-upload-pill" id="modalUploadSongBtn">
+          <span id="modalAddMoreLabel">+ Upload Song</span>
+        </button>
+        <button type="button" class="loop-mode-btn" id="toggleLoopBtn">
+          <span>🔁</span>
+          <span id="loopModeLabel">Looping song</span>
+        </button>
+      </div>
+
+      <div class="playlist-tracks" id="playlistTracksContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Centered Settings Card (Language, Theme, Clock Format, Static Wallpaper + Veil Slider) -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="settingsModalTitle">Little Settings ✨</h3>
+        <button type="button" class="sheet-close-btn" id="closeSettingsModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="settings-groups">
+        <div class="setting-group">
+          <span class="field-label" id="langSectionLabel">App Language</span>
+          <div class="seg-control">
+            <button type="button" class="seg-btn active" id="langEnBtn">English ✨</button>
+            <button type="button" class="seg-btn mm-font" id="langMyBtn">မြန်မာ ♥</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="field-label" id="themeSectionLabel">Vibe &amp; Theme</span>
+          <div class="seg-control">
+            <button type="button" class="seg-btn active" id="setLightBtn">☀️ Soft Blush</button>
+            <button type="button" class="seg-btn" id="setDarkBtn">🌙 Night Call</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="field-label" id="clockSectionLabel">Time Style</span>
+          <div class="seg-control">
+            <button type="button" class="seg-btn active" id="setClock12Btn">12-Hour (AM/PM)</button>
+            <button type="button" class="seg-btn" id="setClock24Btn">24-Hour</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="field-label" id="wallpaperSectionLabel">App Wallpaper (Static Screen)</span>
+          <div class="wallpaper-actions-row">
+            <button type="button" class="seg-btn wallpaper-pick-btn" id="pickWallpaperBtn">🖼️ Choose Photo</button>
+            <button type="button" class="seg-btn hidden" id="resetWallpaperBtn">↺ Reset Default</button>
+          </div>
+
+          <div class="wallpaper-dim-row hidden" id="wallpaperDimRow">
+            <div class="wallpaper-dim-top">
+              <span class="crop-zoom-label" id="wallpaperFilterLabel">Filter Veil Strength</span>
+              <span class="crop-zoom-label" id="wallpaperDimValueLabel">32%</span>
+            </div>
+            <input type="range" id="wallpaperDimSlider" class="music-seek" min="10" max="75" value="32" />
+          </div>
+        </div>
+
+        <button type="button" class="sheet-btn save-btn full-width-btn" id="settingsDoneBtn">All Good ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback (positioned safely above bottom Netlify badge!) -->
+  <div class="toast hidden" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script src="./i18n.js"></script>
+  <script src="./questions.js"></script>
+  <script src="./music.js"></script>
+  <script src="./memories.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
